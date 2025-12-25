@@ -1,0 +1,72 @@
+{
+  "$schema": "https://finos.org/calm/schema.json",
+  "metadata": {
+    "name": "Sample CALM Architecture",
+    "description": "A reference architecture for CALM-compliant systems",
+    "owner": "Architecture Team",
+    "environment": "development",
+    "costCenter": "CC-0000",
+    "compliance": "PCI-DSS"
+  },
+  "nodes": [
+    {
+      "unique-id": "web-client",
+      "node-type": "application",
+      "name": "Web Client",
+      "description": "Frontend application for user interaction",
+      "interfaces": [
+        {
+          "unique-id": "web-interface",
+          "protocol": "HTTPS",
+          "host": "client.example.com",
+          "port": 443
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "unique-id": "web-to-gateway",
+      "description": "Web Client communicates with API Gateway",
+      "relationship-type": {
+        "connects": {
+          "source": { "node": "web-client" },
+          "destination": { "node": "api-gateway", "interfaces": ["gateway-interface"] }
+        }
+      },
+      "protocol": "HTTPS"
+    }
+  ],
+  "controls": {
+    "security": {
+      "description": "Control requirements for secure communication",
+      "requirements": [
+        {
+          "control-requirement-url": "http://calm.finos.org/controls/domains/security/schema/permitted-connection.json",
+          "control-config-url": "http://calm.finos.org/controls/domains/security/configuration/permitted-connection.json"
+        }
+      ]
+    }
+  },
+  "_validationHints": {
+    "metadata": {
+      "required": ["name", "description", "owner", "environment", "costCenter"],
+      "types": {
+        "name": "string",
+        "description": "string",
+        "owner": "string",
+        "environment": "string",
+        "costCenter": "string"
+      }
+    },
+    "nodes": {
+      "required": ["unique-id", "node-type", "name"],
+      "types": {
+        "unique-id": "string",
+        "node-type": "string",
+        "name": "string",
+        "interfaces": "array"
+      }
+    }
+  }
+}
