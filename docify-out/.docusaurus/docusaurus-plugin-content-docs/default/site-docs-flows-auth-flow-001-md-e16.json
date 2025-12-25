@@ -1,0 +1,22 @@
+{
+  "id": "flows/auth-flow-001",
+  "title": "Authentication Flow",
+  "description": "Details",
+  "source": "@site/docs/flows/auth-flow-001.md",
+  "sourceDirName": "flows",
+  "slug": "/flows/auth-flow-001",
+  "permalink": "/flows/auth-flow-001",
+  "draft": false,
+  "unlisted": false,
+  "tags": [],
+  "version": "current",
+  "frontMatter": {
+    "id": "auth-flow-001",
+    "title": "Authentication Flow"
+  },
+  "sidebar": "docs",
+  "previous": {
+    "title": "Auth To Idp",
+    "permalink": "/relationships/auth-to-idp"
+  }
+}

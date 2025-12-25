@@ -1,0 +1,26 @@
+{
+  "id": "nodes/passkey-manager",
+  "title": "Passkey Manager",
+  "description": "Details",
+  "source": "@site/docs/nodes/passkey-manager.md",
+  "sourceDirName": "nodes",
+  "slug": "/nodes/passkey-manager",
+  "permalink": "/nodes/passkey-manager",
+  "draft": false,
+  "unlisted": false,
+  "tags": [],
+  "version": "current",
+  "frontMatter": {
+    "id": "passkey-manager",
+    "title": "Passkey Manager"
+  },
+  "sidebar": "docs",
+  "previous": {
+    "title": "Authentication Service",
+    "permalink": "/nodes/auth-service"
+  },
+  "next": {
+    "title": "Identity Provider",
+    "permalink": "/nodes/identity-provider"
+  }
+}

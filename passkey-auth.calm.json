@@ -1,0 +1,523 @@
+{
+  "$schema": "https://calm.finos.org/release/1.1/meta/calm.json",
+  "unique-id": "passkey-webauthn-architecture",
+  "name": "Passkey-WebAuthN-Architecture",
+  "description": "Passwordless authentication using Passkeys and WebAuthn",
+  "metadata": [
+    {
+      "owner": "Identity Team",
+      "environment": "production",
+      "costCenter": "CC-1234",
+      "compliance": "PCI-DSS",
+      "adr-files": [
+        "adrs/ADR-001-use-passkeys.md",
+        "adrs/ADR-002-enforce-tls.md"
+      ]
+    }
+  ],
+  "adrs": [
+    "adrs/ADR-001-use-passkeys",
+    "adrs/ADR-002-enforce-tls"
+  ],
+  "controls": {
+    "mfa": {
+      "description": "Require multi-factor authentication via passkeys.",
+      "requirements": [
+        {
+          "requirement-url": "https://example.com/calm/controls/mfa.json",
+          "config": {
+            "method": "passkeys"
+          }
+        }
+      ]
+    },
+    "tls": {
+      "description": "Encrypt all external communication in transit.",
+      "requirements": [
+        {
+          "requirement-url": "https://example.com/calm/controls/tls.json",
+          "config": {
+            "minimum-version": "TLS1.2"
+          }
+        }
+      ]
+    },
+    "zero-trust": {
+      "description": "Apply zero-trust principles to service-to-service communication.",
+      "requirements": [
+        {
+          "requirement-url": "https://example.com/calm/controls/zero-trust.json",
+          "config": {
+            "principles": ["verify-explicitly", "least-privilege", "assume-breach"]
+          }
+        }
+      ]
+    },
+    "phishing-resistance": {
+      "description": "Use phishing-resistant authentication mechanisms.",
+      "requirements": [
+        {
+          "requirement-url": "https://example.com/calm/controls/phishing-resistance.json",
+          "config": {
+            "mechanism": "FIDO2/WebAuthn"
+          }
+        }
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "unique-id": "web-client",
+      "node-type": "webclient",
+      "name": "Web Client",
+      "description": "Browser client that initiates WebAuthn ceremonies for passkey-based authentication.",
+      "metadata": [
+        {
+          "owner": "Client Team",
+          "runtime": "Browser",
+          "data-classification": "public"
+        }
+      ],
+      "controls": {
+        "mfa": {
+          "description": "Require multi-factor authentication via passkeys.",
+          "requirements": [
+            {
+              "requirement-url": "https://example.com/calm/controls/mfa.json",
+              "config": {
+                "method": "passkeys"
+              }
+            }
+          ]
+        },
+        "phishing-resistance": {
+          "description": "Use phishing-resistant authentication mechanisms.",
+          "requirements": [
+            {
+              "requirement-url": "https://example.com/calm/controls/phishing-resistance.json",
+              "config": {
+                "mechanism": "FIDO2/WebAuthn"
+              }
+            }
+          ]
+        }
+      },
+      "interfaces": [
+        {
+          "unique-id": "web-client-webauthn"
+        }
+      ]
+    },
+    {
+      "unique-id": "api-gateway",
+      "node-type": "service",
+      "name": "API Gateway",
+      "description": "Edge gateway that terminates HTTPS and routes authentication requests to internal services.",
+      "metadata": [
+        {
+          "owner": "Platform Team",
+          "runtime": "Edge",
+          "data-classification": "confidential"
+        }
+      ],
+      "controls": {
+        "tls": {
+          "description": "Encrypt all external communication in transit.",
+          "requirements": [
+            {
+              "requirement-url": "https://example.com/calm/controls/tls.json",
+              "config": {
+                "minimum-version": "TLS1.2"
+              }
+            }
+          ]
+        },
+        "zero-trust": {
+          "description": "Apply zero-trust principles to service-to-service communication.",
+          "requirements": [
+            {
+              "requirement-url": "https://example.com/calm/controls/zero-trust.json",
+              "config": {
+                "principles": ["verify-explicitly", "least-privilege", "assume-breach"]
+              }
+            }
+          ]
+        }
+      },
+      "interfaces": [
+        {
+          "unique-id": "api-gateway-https"
+        },
+        {
+          "unique-id": "api-gateway-internal-https"
+        }
+      ]
+    },
+    {
+      "unique-id": "auth-service",
+      "node-type": "service",
+      "name": "Authentication Service",
+      "description": "Validates WebAuthn assertions, interacts with passkey storage, and performs OIDC token exchanges.",
+      "metadata": [
+        {
+          "owner": "Identity Team",
+          "runtime": "Service",
+          "data-classification": "confidential"
+        }
+      ],
+      "controls": {
+        "mfa": {
+          "description": "Require multi-factor authentication via passkeys.",
+          "requirements": [
+            {
+              "requirement-url": "https://example.com/calm/controls/mfa.json",
+              "config": {
+                "method": "passkeys"
+              }
+            }
+          ]
+        },
+        "tls": {
+          "description": "Encrypt all external communication in transit.",
+          "requirements": [
+            {
+              "requirement-url": "https://example.com/calm/controls/tls.json",
+              "config": {
+                "minimum-version": "TLS1.2"
+              }
+            }
+          ]
+        },
+        "zero-trust": {
+          "description": "Apply zero-trust principles to service-to-service communication.",
+          "requirements": [
+            {
+              "requirement-url": "https://example.com/calm/controls/zero-trust.json",
+              "config": {
+                "principles": ["verify-explicitly", "least-privilege", "assume-breach"]
+              }
+            }
+          ]
+        },
+        "phishing-resistance": {
+          "description": "Use phishing-resistant authentication mechanisms.",
+          "requirements": [
+            {
+              "requirement-url": "https://example.com/calm/controls/phishing-resistance.json",
+              "config": {
+                "mechanism": "FIDO2/WebAuthn"
+              }
+            }
+          ]
+        }
+      },
+      "interfaces": [
+        {
+          "unique-id": "auth-service-https"
+        },
+        {
+          "unique-id": "auth-service-mtls"
+        },
+        {
+          "unique-id": "auth-service-oidc-client"
+        }
+      ]
+    },
+    {
+      "unique-id": "passkey-manager",
+      "node-type": "service",
+      "name": "Passkey Manager",
+      "description": "Manages passkey public keys and related metadata used for WebAuthn verification.",
+      "metadata": [
+        {
+          "owner": "Identity Team",
+          "runtime": "Service",
+          "data-classification": "confidential"
+        }
+      ],
+      "controls": {
+        "zero-trust": {
+          "description": "Apply zero-trust principles to service-to-service communication.",
+          "requirements": [
+            {
+              "requirement-url": "https://example.com/calm/controls/zero-trust.json",
+              "config": {
+                "principles": ["verify-explicitly", "least-privilege", "assume-breach"]
+              }
+            }
+          ]
+        },
+        "tls": {
+          "description": "Encrypt all external communication in transit.",
+          "requirements": [
+            {
+              "requirement-url": "https://example.com/calm/controls/tls.json",
+              "config": {
+                "minimum-version": "TLS1.2"
+              }
+            }
+          ]
+        }
+      },
+      "interfaces": [
+        {
+          "unique-id": "passkey-manager-mtls"
+        }
+      ]
+    },
+    {
+      "unique-id": "identity-provider",
+      "node-type": "service",
+      "name": "Identity Provider",
+      "description": "OIDC provider that issues tokens after successful authentication.",
+      "metadata": [
+        {
+          "owner": "Identity Team",
+          "runtime": "Service",
+          "data-classification": "confidential"
+        }
+      ],
+      "controls": {
+        "tls": {
+          "description": "Encrypt all external communication in transit.",
+          "requirements": [
+            {
+              "requirement-url": "https://example.com/calm/controls/tls.json",
+              "config": {
+                "minimum-version": "TLS1.2"
+              }
+            }
+          ]
+        }
+      },
+      "interfaces": [
+        {
+          "unique-id": "identity-provider-oidc"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "unique-id": "web-to-gateway",
+      "description": "Client sends authentication requests to gateway.",
+      "metadata": [
+        {
+          "data-classification": "confidential",
+          "authn": "WebAuthn",
+          "exposure": "external"
+        }
+      ],
+      "controls": {
+        "tls": {
+          "description": "Encrypt all external communication in transit.",
+          "requirements": [
+            {
+              "requirement-url": "https://example.com/calm/controls/tls.json",
+              "config": {
+                "minimum-version": "TLS1.2"
+              }
+            }
+          ]
+        }
+      },
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "web-client",
+            "interfaces": ["web-client-webauthn"]
+          },
+          "destination": {
+            "node": "api-gateway",
+            "interfaces": ["api-gateway-https"]
+          }
+        }
+      },
+      "protocol": "HTTPS"
+    },
+    {
+      "unique-id": "gateway-to-auth",
+      "description": "Gateway forwards authentication requests to authentication service.",
+      "metadata": [
+        {
+          "data-classification": "confidential",
+          "authn": "mTLS (service identity)",
+          "exposure": "internal"
+        }
+      ],
+      "controls": {
+        "zero-trust": {
+          "description": "Apply zero-trust principles to service-to-service communication.",
+          "requirements": [
+            {
+              "requirement-url": "https://example.com/calm/controls/zero-trust.json",
+              "config": {
+                "principles": ["verify-explicitly", "least-privilege", "assume-breach"]
+              }
+            }
+          ]
+        },
+        "tls": {
+          "description": "Encrypt all external communication in transit.",
+          "requirements": [
+            {
+              "requirement-url": "https://example.com/calm/controls/tls.json",
+              "config": {
+                "minimum-version": "TLS1.2"
+              }
+            }
+          ]
+        }
+      },
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "api-gateway",
+            "interfaces": ["api-gateway-internal-https"]
+          },
+          "destination": {
+            "node": "auth-service",
+            "interfaces": ["auth-service-https"]
+          }
+        }
+      },
+      "protocol": "HTTPS"
+    },
+    {
+      "unique-id": "auth-to-passkey",
+      "description": "Authentication service verifies and manages passkey material via passkey manager.",
+      "metadata": [
+        {
+          "data-classification": "confidential",
+          "authn": "mTLS (service identity)",
+          "exposure": "internal"
+        }
+      ],
+      "controls": {
+        "zero-trust": {
+          "description": "Apply zero-trust principles to service-to-service communication.",
+          "requirements": [
+            {
+              "requirement-url": "https://example.com/calm/controls/zero-trust.json",
+              "config": {
+                "principles": ["verify-explicitly", "least-privilege", "assume-breach"]
+              }
+            }
+          ]
+        },
+        "tls": {
+          "description": "Encrypt all external communication in transit.",
+          "requirements": [
+            {
+              "requirement-url": "https://example.com/calm/controls/tls.json",
+              "config": {
+                "minimum-version": "TLS1.2"
+              }
+            }
+          ]
+        }
+      },
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "auth-service",
+            "interfaces": ["auth-service-mtls"]
+          },
+          "destination": {
+            "node": "passkey-manager",
+            "interfaces": ["passkey-manager-mtls"]
+          }
+        }
+      },
+      "protocol": "mTLS"
+    },
+    {
+      "unique-id": "auth-to-idp",
+      "description": "Authentication service exchanges authorization context for OIDC tokens.",
+      "metadata": [
+        {
+          "data-classification": "confidential",
+          "authn": "OIDC client credentials / assertion",
+          "exposure": "internal"
+        }
+      ],
+      "controls": {
+        "tls": {
+          "description": "Encrypt all external communication in transit.",
+          "requirements": [
+            {
+              "requirement-url": "https://example.com/calm/controls/tls.json",
+              "config": {
+                "minimum-version": "TLS1.2"
+              }
+            }
+          ]
+        }
+      },
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "auth-service",
+            "interfaces": ["auth-service-oidc-client"]
+          },
+          "destination": {
+            "node": "identity-provider",
+            "interfaces": ["identity-provider-oidc"]
+          }
+        }
+      },
+      "protocol": "HTTPS"
+    }
+  ],
+  "flows": [
+    {
+      "unique-id": "auth-flow-001",
+      "name": "Authentication Flow",
+      "description": "Sequence of steps for passwordless authentication using Passkeys and WebAuthn.",
+      "transitions": [
+        {
+          "relationship-unique-id": "web-to-gateway",
+          "sequence-number": 1,
+          "description": "Send authentication request",
+          "direction": "source-to-destination"
+        },
+        {
+          "relationship-unique-id": "gateway-to-auth",
+          "sequence-number": 2,
+          "description": "Forward request",
+          "direction": "source-to-destination"
+        },
+        {
+          "relationship-unique-id": "auth-to-passkey",
+          "sequence-number": 3,
+          "description": "Validate passkey",
+          "direction": "source-to-destination"
+        },
+        {
+          "relationship-unique-id": "auth-to-idp",
+          "sequence-number": 4,
+          "description": "OIDC token exchange",
+          "direction": "source-to-destination"
+        },
+        {
+          "relationship-unique-id": "auth-to-idp",
+          "sequence-number": 5,
+          "description": "Return token",
+          "direction": "destination-to-source"
+        },
+        {
+          "relationship-unique-id": "gateway-to-auth",
+          "sequence-number": 6,
+          "description": "Return response",
+          "direction": "destination-to-source"
+        },
+        {
+          "relationship-unique-id": "web-to-gateway",
+          "sequence-number": 7,
+          "description": "Deliver authentication result",
+          "direction": "destination-to-source"
+        }
+      ]
+    }
+  ]
+}

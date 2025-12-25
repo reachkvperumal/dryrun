@@ -1,0 +1,26 @@
+{
+  "id": "relationships/gateway-to-auth",
+  "title": "Gateway To Auth",
+  "description": "Details",
+  "source": "@site/docs/relationships/gateway-to-auth.md",
+  "sourceDirName": "relationships",
+  "slug": "/relationships/gateway-to-auth",
+  "permalink": "/relationships/gateway-to-auth",
+  "draft": false,
+  "unlisted": false,
+  "tags": [],
+  "version": "current",
+  "frontMatter": {
+    "id": "gateway-to-auth",
+    "title": "Gateway To Auth"
+  },
+  "sidebar": "docs",
+  "previous": {
+    "title": "Web To Gateway",
+    "permalink": "/relationships/web-to-gateway"
+  },
+  "next": {
+    "title": "Auth To Passkey",
+    "permalink": "/relationships/auth-to-passkey"
+  }
+}

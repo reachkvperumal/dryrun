@@ -1,0 +1,26 @@
+{
+  "id": "relationships/web-to-gateway",
+  "title": "Web To Gateway",
+  "description": "Details",
+  "source": "@site/docs/relationships/web-to-gateway.md",
+  "sourceDirName": "relationships",
+  "slug": "/relationships/web-to-gateway",
+  "permalink": "/relationships/web-to-gateway",
+  "draft": false,
+  "unlisted": false,
+  "tags": [],
+  "version": "current",
+  "frontMatter": {
+    "id": "web-to-gateway",
+    "title": "Web To Gateway"
+  },
+  "sidebar": "docs",
+  "previous": {
+    "title": "Identity Provider",
+    "permalink": "/nodes/identity-provider"
+  },
+  "next": {
+    "title": "Gateway To Auth",
+    "permalink": "/relationships/gateway-to-auth"
+  }
+}

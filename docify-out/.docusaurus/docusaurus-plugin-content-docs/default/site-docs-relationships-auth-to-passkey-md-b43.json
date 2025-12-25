@@ -1,0 +1,26 @@
+{
+  "id": "relationships/auth-to-passkey",
+  "title": "Auth To Passkey",
+  "description": "Details",
+  "source": "@site/docs/relationships/auth-to-passkey.md",
+  "sourceDirName": "relationships",
+  "slug": "/relationships/auth-to-passkey",
+  "permalink": "/relationships/auth-to-passkey",
+  "draft": false,
+  "unlisted": false,
+  "tags": [],
+  "version": "current",
+  "frontMatter": {
+    "id": "auth-to-passkey",
+    "title": "Auth To Passkey"
+  },
+  "sidebar": "docs",
+  "previous": {
+    "title": "Gateway To Auth",
+    "permalink": "/relationships/gateway-to-auth"
+  },
+  "next": {
+    "title": "Auth To Idp",
+    "permalink": "/relationships/auth-to-idp"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "nodes/identity-provider",
+  "title": "Identity Provider",
+  "description": "Details",
+  "source": "@site/docs/nodes/identity-provider.md",
+  "sourceDirName": "nodes",
+  "slug": "/nodes/identity-provider",
+  "permalink": "/nodes/identity-provider",
+  "draft": false,
+  "unlisted": false,
+  "tags": [],
+  "version": "current",
+  "frontMatter": {
+    "id": "identity-provider",
+    "title": "Identity Provider"
+  },
+  "sidebar": "docs",
+  "previous": {
+    "title": "Passkey Manager",
+    "permalink": "/nodes/passkey-manager"
+  },
+  "next": {
+    "title": "Web To Gateway",
+    "permalink": "/relationships/web-to-gateway"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "https://example.com/adrs/ADR-001": "adrs/ADR-001-use-passkeys.md",
+  "https://example.com/adrs/ADR-002": "adrs/ADR-002-enforce-tls.md",
+
+  "https://example.com/calm/controls/mfa.json": "local-schemas/controls/mfa.json",
+  "https://example.com/calm/controls/tls.json": "local-schemas/controls/tls.json",
+  "https://example.com/calm/controls/zero-trust.json": "local-schemas/controls/zero-trust.json",
+  "https://example.com/calm/controls/phishing-resistance.json": "local-schemas/controls/phishing-resistance.json"
+}

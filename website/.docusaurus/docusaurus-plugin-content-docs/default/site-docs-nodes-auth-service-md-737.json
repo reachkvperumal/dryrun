@@ -1,0 +1,26 @@
+{
+  "id": "nodes/auth-service",
+  "title": "Authentication Service",
+  "description": "Details",
+  "source": "@site/docs/nodes/auth-service.md",
+  "sourceDirName": "nodes",
+  "slug": "/nodes/auth-service",
+  "permalink": "/nodes/auth-service",
+  "draft": false,
+  "unlisted": false,
+  "tags": [],
+  "version": "current",
+  "frontMatter": {
+    "id": "auth-service",
+    "title": "Authentication Service"
+  },
+  "sidebar": "docs",
+  "previous": {
+    "title": "API Gateway",
+    "permalink": "/nodes/api-gateway"
+  },
+  "next": {
+    "title": "Passkey Manager",
+    "permalink": "/nodes/passkey-manager"
+  }
+}

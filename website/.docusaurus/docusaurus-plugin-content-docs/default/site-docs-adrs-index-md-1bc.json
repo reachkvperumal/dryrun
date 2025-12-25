@@ -1,0 +1,27 @@
+{
+  "id": "adrs/index",
+  "title": "Architecture Decision Records",
+  "description": "- ADR-001: Use Passkeys for Passwordless Authentication",
+  "source": "@site/docs/adrs/index.md",
+  "sourceDirName": "adrs",
+  "slug": "/adrs/",
+  "permalink": "/adrs/",
+  "draft": false,
+  "unlisted": false,
+  "tags": [],
+  "version": "current",
+  "sidebarPosition": 1,
+  "frontMatter": {
+    "title": "Architecture Decision Records",
+    "sidebar_position": 1
+  },
+  "sidebar": "docs",
+  "previous": {
+    "title": "Auth To Idp",
+    "permalink": "/relationships/auth-to-idp"
+  },
+  "next": {
+    "title": "ADR-001: Use Passkeys for Passwordless Authentication",
+    "permalink": "/adrs/ADR-001-use-passkeys"
+  }
+}

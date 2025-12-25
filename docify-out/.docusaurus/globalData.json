@@ -1,0 +1,103 @@
+{
+  "docusaurus-plugin-content-docs": {
+    "default": {
+      "path": "/",
+      "versions": [
+        {
+          "name": "current",
+          "label": "Next",
+          "isLast": true,
+          "path": "/",
+          "mainDocId": "index",
+          "docs": [
+            {
+              "id": "flows/auth-flow-001",
+              "path": "/flows/auth-flow-001",
+              "sidebar": "docs"
+            },
+            {
+              "id": "index",
+              "path": "/",
+              "sidebar": "docs"
+            },
+            {
+              "id": "nodes/api-gateway",
+              "path": "/nodes/api-gateway",
+              "sidebar": "docs"
+            },
+            {
+              "id": "nodes/auth-service",
+              "path": "/nodes/auth-service",
+              "sidebar": "docs"
+            },
+            {
+              "id": "nodes/identity-provider",
+              "path": "/nodes/identity-provider",
+              "sidebar": "docs"
+            },
+            {
+              "id": "nodes/passkey-manager",
+              "path": "/nodes/passkey-manager",
+              "sidebar": "docs"
+            },
+            {
+              "id": "nodes/web-client",
+              "path": "/nodes/web-client",
+              "sidebar": "docs"
+            },
+            {
+              "id": "relationships/auth-to-idp",
+              "path": "/relationships/auth-to-idp",
+              "sidebar": "docs"
+            },
+            {
+              "id": "relationships/auth-to-passkey",
+              "path": "/relationships/auth-to-passkey",
+              "sidebar": "docs"
+            },
+            {
+              "id": "relationships/gateway-to-auth",
+              "path": "/relationships/gateway-to-auth",
+              "sidebar": "docs"
+            },
+            {
+              "id": "relationships/web-to-gateway",
+              "path": "/relationships/web-to-gateway",
+              "sidebar": "docs"
+            }
+          ],
+          "draftIds": [],
+          "sidebars": {
+            "docs": {
+              "link": {
+                "path": "/",
+                "label": "Home"
+              }
+            }
+          }
+        }
+      ],
+      "breadcrumbs": true
+    }
+  },
+  "docusaurus-plugin-search-local": {
+    "default": {
+      "externalSearchSources": [],
+      "removeDefaultStopWordFilter": true,
+      "searchResultContextMaxLength": 50,
+      "searchResultLimits": 5,
+      "translations": {
+        "search_placeholder": "Search",
+        "see_all_results": "See all results",
+        "no_results": "No results.",
+        "search_results_for": "Search results for \"{{ keyword }}\"",
+        "search_the_documentation": "Search the documentation",
+        "count_documents_found_plural": "{{ count }} documents found",
+        "count_documents_found": "{{ count }} document found",
+        "no_documents_were_found": "No documents were found"
+      },
+      "highlightSearchTermsOnTargetPage": true,
+      "indexHash": null
+    }
+  }
+}
